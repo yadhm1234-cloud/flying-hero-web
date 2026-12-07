@@ -1,0 +1,20 @@
+{
+  "name": "Aster Vale: Veyra Bay",
+  "short_name": "Aster Vale",
+  "description": "Fly Aster Vale over the original city of Veyra Bay. Collect rings, rescue rooftop flags and stop the drones.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b2a3a",
+  "theme_color": "#0b2a3a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

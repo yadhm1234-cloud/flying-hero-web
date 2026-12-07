@@ -1,0 +1,417 @@
+:root {
+  --ink: #eaf6fb;
+  --deep: #0b2a3a;
+  --teal: #1d7c8f;
+  --amber: #ffb347;
+  --gold: #f2c14e;
+  --red: #e4572e;
+  --glass: rgba(6, 24, 34, 0.74);
+  --line: rgba(255, 255, 255, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--deep);
+  color: var(--ink);
+  overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  overscroll-behavior: none;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+  touch-action: none;
+}
+
+/* HUD */
+.hud {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  display: none;
+}
+
+body.playing .hud {
+  display: block;
+}
+
+.hud-top {
+  position: absolute;
+  top: max(8px, env(safe-area-inset-top));
+  left: max(8px, env(safe-area-inset-left));
+  right: max(8px, env(safe-area-inset-right));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: clamp(6px, 1.2vw, 16px);
+}
+
+.meters {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: clamp(120px, 26vw, 260px);
+  padding: 8px 10px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.meter-label {
+  display: block;
+  font-size: clamp(10px, 1.6vw, 13px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.bar {
+  height: clamp(8px, 1.2vw, 12px);
+  margin-top: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  transition: width 0.15s linear;
+}
+
+.fill-hp {
+  background: linear-gradient(90deg, #ff6b4a, #ffd166);
+}
+
+.fill-en {
+  background: linear-gradient(90deg, #39c6e6, #9af3ff);
+}
+
+.stats {
+  display: flex;
+  gap: clamp(10px, 2.4vw, 26px);
+  padding: 8px 14px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  min-width: 56px;
+}
+
+.stat strong {
+  font-size: clamp(16px, 2.6vw, 26px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.pause-btn {
+  margin-left: auto;
+  pointer-events: auto;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: clamp(12px, 1.8vw, 15px);
+  cursor: pointer;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  top: max(120px, 20vh);
+  transform: translate(-50%, -8px);
+  max-width: 90vw;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  font-weight: 700;
+  text-align: center;
+  font-size: clamp(13px, 2vw, 18px);
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.hit-flash {
+  position: fixed;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(228, 87, 46, 0) 40%, rgba(228, 87, 46, 0.85) 100%);
+}
+
+body.boosting::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  box-shadow: inset 0 0 90px rgba(127, 243, 255, 0.45);
+}
+
+/* Touch controls, only shown on touch devices during a run */
+.touch {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  display: none;
+}
+
+body.is-touch.playing .touch {
+  display: block;
+}
+
+.joy-zone {
+  position: absolute;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: clamp(132px, 30vw, 190px);
+  height: clamp(132px, 30vw, 190px);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.joy-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.38);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+}
+
+.look-zone {
+  position: absolute;
+  top: 20vh;
+  right: 0;
+  bottom: 0;
+  width: 55%;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.touch-buttons {
+  position: absolute;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 62vw;
+}
+
+.round-btn {
+  width: clamp(64px, 14vw, 92px);
+  height: clamp(64px, 14vw, 92px);
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  background: rgba(6, 24, 34, 0.6);
+  color: #fff;
+  font-weight: 800;
+  font-size: clamp(12px, 3vw, 15px);
+  pointer-events: auto;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.round-btn.held {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.round-boost {
+  border-color: rgba(255, 179, 71, 0.9);
+}
+
+.round-fire {
+  border-color: rgba(228, 87, 46, 0.95);
+}
+
+/* Screens */
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  background: radial-gradient(ellipse at center, rgba(5, 20, 28, 0.55), rgba(5, 20, 28, 0.9));
+  overflow: auto;
+}
+
+.screen.show {
+  display: flex;
+}
+
+.panel {
+  width: min(92vw, 520px);
+  max-height: 100%;
+  padding: clamp(18px, 4vw, 34px);
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+  text-align: center;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.kicker {
+  margin: 0;
+  font-size: clamp(11px, 1.8vw, 14px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9af3ff;
+}
+
+h1 {
+  margin: 0.15em 0 0.1em;
+  font-size: clamp(2.3rem, 8vw, 4.8rem);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  background: linear-gradient(90deg, #ffffff, #9af3ff, #ffd27a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+h2 {
+  margin: 0.2em 0 0.4em;
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+}
+
+.subtitle {
+  margin: 0 0 0.8em;
+  font-size: clamp(15px, 2.4vw, 20px);
+  font-weight: 700;
+  color: var(--amber);
+}
+
+.intro {
+  margin: 0 0 1.2em;
+  font-size: clamp(14px, 2.1vw, 17px);
+  line-height: 1.5;
+  opacity: 0.92;
+}
+
+.result {
+  margin: 0 0 1.2em;
+  font-size: clamp(16px, 2.6vw, 22px);
+}
+
+.result strong {
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.hint {
+  margin: 1em 0 0;
+  font-size: clamp(12px, 1.8vw, 14px);
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+button.primary,
+button.secondary {
+  min-width: min(100%, 220px);
+  min-height: 48px;
+  margin: 6px;
+  padding: 12px 24px;
+  border-radius: 14px;
+  font-size: clamp(16px, 2.4vw, 20px);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button.primary {
+  border: none;
+  background: linear-gradient(#ffd27a, #f29a2e);
+  color: #2a1700;
+  box-shadow: 0 8px 24px rgba(242, 154, 46, 0.35);
+}
+
+button.secondary {
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  background: transparent;
+  color: var(--ink);
+}
+
+button:focus-visible {
+  outline: 3px solid #9af3ff;
+  outline-offset: 3px;
+}
+
+/* Small phones (320px) and landscape phones */
+@media (max-width: 420px) {
+  .meters {
+    width: clamp(110px, 40vw, 150px);
+  }
+  .stats {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .panel {
+    padding: 12px 18px;
+  }
+  .intro {
+    margin-bottom: 0.7em;
+    font-size: 13px;
+  }
+  h1 {
+    font-size: 2.2rem;
+  }
+  .toast {
+    top: 96px;
+  }
+}
+
+/* Large screens, 4K */
+@media (min-width: 2200px) {
+  html {
+    font-size: 22px;
+  }
+  .panel {
+    width: min(70vw, 900px);
+  }
+}

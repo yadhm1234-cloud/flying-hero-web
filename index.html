@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="description" content="Aster Vale: fly over the original city of Veyra Bay, collect rings, rescue rooftop flags and stop the drones before time runs out.">
+<meta name="theme-color" content="#0b2a3a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Aster Vale">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Aster Vale: Veyra Bay</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Flight view over Veyra Bay"></canvas>
+
+<div id="hud" class="hud" aria-hidden="true">
+  <div class="hud-top">
+    <div class="meter">
+      <span class="meter-label">Health</span>
+      <div class="bar"><div id="hpFill" class="fill fill-hp"></div></div>
+    </div>
+    <div class="meter">
+      <span class="meter-label">Energy</span>
+      <div class="bar"><div id="enFill" class="fill fill-en"></div></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="meter-label">Score</span><strong id="score">0</strong></div>
+      <div class="stat"><span class="meter-label">Time</span><strong id="timer">2:00</strong></div>
+      <div class="stat"><span class="meter-label">Best</span><strong id="best">0</strong></div>
+    </div>
+    <button id="btnPause" class="pause-btn" type="button" aria-label="Pause">Pause</button>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="hitFlash" class="hit-flash"></div>
+</div>
+
+<div id="touch" class="touch" aria-hidden="true">
+  <div id="joyZone" class="joy-zone"><div id="joyKnob" class="joy-knob"></div></div>
+  <div id="lookZone" class="look-zone"></div>
+  <div class="touch-buttons">
+    <button id="btnRise" class="round-btn" type="button">Rise</button>
+    <button id="btnBoost" class="round-btn round-boost" type="button">Boost</button>
+    <button id="btnFire" class="round-btn round-fire" type="button">Fire</button>
+  </div>
+</div>
+
+<section id="startScreen" class="screen show" aria-labelledby="gameTitle">
+  <div class="panel">
+    <p class="kicker">An original hero over an original city</p>
+    <h1 id="gameTitle">Aster Vale</h1>
+    <p class="subtitle">Veyra Bay needs its flyer back.</p>
+    <p class="intro">You are Aster Vale, a silver and teal flyer with an amber visor and a gold chevron on the back of the suit. Fly through the gold rings, rescue the flags on the rooftops, and bring down the red drones before the clock runs out. Reach 1500 points to save the bay.</p>
+    <button id="btnPlay" class="primary" type="button">Play</button>
+    <p id="controlsHint" class="hint"></p>
+  </div>
+</section>
+
+<section id="pauseScreen" class="screen" aria-labelledby="pauseTitle">
+  <div class="panel">
+    <h2 id="pauseTitle">Paused</h2>
+    <button id="btnResume" class="primary" type="button">Resume</button>
+    <button id="btnRestartPause" class="secondary" type="button">Restart</button>
+  </div>
+</section>
+
+<section id="overScreen" class="screen" aria-labelledby="overTitle">
+  <div class="panel">
+    <h2 id="overTitle">Game over</h2>
+    <p id="overText" class="intro"></p>
+    <p class="result">Score <strong id="overScore">0</strong> · Best <strong id="overBest">0</strong></p>
+    <button id="btnRestartOver" class="primary" type="button">Restart</button>
+  </div>
+</section>
+
+<section id="winScreen" class="screen" aria-labelledby="winTitle">
+  <div class="panel">
+    <h2 id="winTitle">Veyra Bay is safe</h2>
+    <p class="intro">The drones are down and the rooftops are quiet. Nice flying.</p>
+    <p class="result">Score <strong id="winScore">0</strong> · Best <strong id="winBest">0</strong></p>
+    <button id="btnRestartWin" class="primary" type="button">Fly again</button>
+  </div>
+</section>
+
+<script type="module" src="game.js"></script>
+</body>
+</html>
